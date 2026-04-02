@@ -18,19 +18,18 @@ pip install pytest
 pytest -v
 ```
 
-### Java (JUnit 5)
+### Java (JUnit 5 + Mockito)
 
 ```bash
 cd java
 mvn test
 ```
 
+Requires Java 17+ and Maven.
+
 ### C# (NUnit)
 
-```bash
-cd csharp
-dotnet test
-```
+Planned for a future update.
 
 ## Repository Structure
 
@@ -40,16 +39,31 @@ python/
     test_calculator.py       # pytest: fixtures, parametrize, exceptions
     test_string_utils.py     # pytest: pure functions, edge cases
 java/
-    (JUnit 5 examples)
+    pom.xml                  # JUnit 5, Mockito, AssertJ
+    src/main/java/com/teaching/
+        model/
+            Person.java      # Simple POJO for testing
+            Customer.java    # POJO with ID for DAO testing
+        service/
+            CustomerService.java
+        dao/
+            CustomerDao.java # Interface for CRUD operations
+    src/test/java/com/teaching/
+        unit/
+            PersonTest.java           # JUnit 5: @BeforeEach, assertions
+            CustomerServiceTest.java  # Mockito: @Mock, @InjectMocks, verify
+        parameterised/
+            ParameterisedTest.java    # @ValueSource, @CsvSource, @EnumSource
 csharp/
-    (NUnit examples)
+    README.md                # Placeholder (NUnit examples planned)
 ```
 
 ## Topics Covered
 
 - **TDD cycle:** Red, Green, Refactor
-- **Test structure:** Arrange, Act, Assert
+- **Test structure:** Arrange, Act, Assert (or GIVEN, WHEN, THEN)
 - **Fixtures:** shared setup, fresh instances per test
+- **Mocking:** isolating dependencies with Mockito
 - **Parametrised tests:** same logic, many inputs
 - **Exception testing:** verifying errors are raised correctly
 - **Edge cases:** zero, null, empty, boundary values
@@ -60,5 +74,5 @@ csharp/
 | Language | Framework | Runner |
 |----------|-----------|--------|
 | Python | pytest | `pytest -v` |
-| Java | JUnit 5 | `mvn test` |
+| Java | JUnit 5 + Mockito | `mvn test` |
 | C# | NUnit | `dotnet test` |

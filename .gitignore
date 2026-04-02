@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+target/
+bin/
+obj/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+venv/
